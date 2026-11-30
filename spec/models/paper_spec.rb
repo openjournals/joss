@@ -678,5 +678,12 @@ describe Paper do
 
       expect(paper.bibtex_title).to eq("Fast $k_{max}$ search for my\\_package")
     end
+
+    it "should decode HTML entities before escaping" do
+      paper = create(:accepted_paper)
+      paper.metadata['paper']['title'] = "PointClouds.jl: Fast &amp; flexible processing of lidar data"
+
+      expect(paper.bibtex_title).to eq("PointClouds.jl: Fast \\& flexible processing of lidar data")
+    end
   end
 end

@@ -295,7 +295,9 @@ class Paper < ApplicationRecord
 
   def bibtex_title
     return nil unless published?
-    BibtexEncoder.encode_title(scholar_title)
+    # Some stored titles contain HTML entities (e.g. "Fast &amp; flexible"), so
+    # decode them first or they'd come out as "\&amp;".
+    BibtexEncoder.encode_title(CGI.unescapeHTML(scholar_title.to_s))
   end
 
   # Citation keys must be plain ASCII with no spaces, so transliterate the

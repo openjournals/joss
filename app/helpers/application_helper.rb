@@ -7,7 +7,8 @@ module ApplicationHelper
     TitleFormatter.html(title)
   end
 
-  # Paper title as Unicode plain text (e.g. "H₃⁺"), for <title>, meta tags and feeds
+  # Paper title as Unicode plain text (e.g. "H₃⁺"), for <title>, meta tags and feeds.
+  # Also used for citation strings, which embed the title and are copied as text.
   def title_text(title)
     TitleFormatter.plain(title)
   end

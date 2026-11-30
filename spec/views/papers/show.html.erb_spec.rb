@@ -44,7 +44,8 @@ describe 'papers/show.html.erb' do
       user = create(:user)
       allow(view).to receive_message_chain(:current_user).and_return(user)
 
-      paper = create(:accepted_paper, title: "Fitting H$_3^+$ spectra")
+      paper = create(:accepted_paper, title: "Fitting H$_3^+$ spectra",
+                     citation_string: "Melin, H., (2025). Fitting H$_3^+$ spectra &amp; more. JOSS.")
       paper.metadata['paper']['title'] = "Fitting H$_3^+$ spectra"
       assign(:paper, paper)
 
@@ -55,6 +56,8 @@ describe 'papers/show.html.erb' do
       expect(rendered).to have_title("The Journal of Open Source Software: Fitting H₃⁺ spectra")
       expect(rendered).to have_css("meta[property='og:title'][content='Fitting H₃⁺ spectra']", visible: false)
       expect(rendered).to have_css("meta[name='citation_title'][content='Fitting H₃⁺ spectra']", visible: false)
+      expect(rendered).to have_css("p#citationstring", text: "Melin, H., (2025). Fitting H₃⁺ spectra & more. JOSS.")
+      expect(rendered).to have_css("meta[property='og:description'][content='Melin, H., (2025). Fitting H₃⁺ spectra & more. JOSS.']", visible: false)
     end
 
     it "has the correct Google Scholar tags" do

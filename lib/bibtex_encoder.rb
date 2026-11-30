@@ -69,7 +69,10 @@ module BibtexEncoder
   # A citation key made only of ASCII letters and digits, e.g.
   # "Ospina De Los Ríos" -> "OspinaDeLosRios".
   def key_fragment(text)
-    I18n.transliterate(text.to_s, replacement: "").gsub(/[^A-Za-z0-9]/, "")
+    # Strip combining marks first: I18n's table misses letters with stacked
+    # accents (e.g. "ễ"), which it would otherwise drop entirely.
+    unaccented = text.to_s.unicode_normalize(:nfd).gsub(/\p{Mn}/, "")
+    I18n.transliterate(unaccented, replacement: "").gsub(/[^A-Za-z0-9]/, "")
   end
 
   def escape_specials(text)

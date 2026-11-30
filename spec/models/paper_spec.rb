@@ -649,6 +649,13 @@ describe Paper do
       expect(paper.bibtex_key).to eq("OspinaDeLosRios#{paper.year}")
     end
 
+    it "should keep letters with stacked accents" do
+      paper = create(:accepted_paper)
+      paper.metadata['paper']['authors'] = [{'given_name' => 'Thị', 'last_name' => 'Nguyễn'}]
+
+      expect(paper.bibtex_key).to eq("Nguyen#{paper.year}")
+    end
+
     it "should fall back to the DOI when the name can't be transliterated" do
       paper = create(:accepted_paper, doi: "10.21105/joss.06836")
       paper.metadata['paper']['authors'] = [{'given_name' => '明', 'last_name' => '王'}]

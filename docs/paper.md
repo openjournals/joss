@@ -45,6 +45,12 @@ with backticks to apply inline-code formatting. For example, use
 citation metadata, which should be plain text. Inline-code formatting
 can still be used in the paper body.
 
+Simple inline math is supported in titles, e.g. `title: 'Fitting H$_3^+$ spectra'`
+or `title: 'A library for $\mathcal{X}$-armed bandits'`. On the journal website,
+superscripts, subscripts, Greek letters, `\mathcal`, `\mathrm` and single italic
+variables are displayed as formatted text; anything more complex is shown as
+written, so keep math in titles to a minimum.
+
 (author-names)=
 ### Names
 

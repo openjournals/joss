@@ -57,5 +57,14 @@ RSpec.describe "papers/new", type: :view do
         assert_select "input#coc-check"
       end
     end
+
+    it "shows the message-to-editors guidance as help text, not placeholder text" do
+      render
+
+      assert_select "label[for=?]", "paper_body", text: "Message to editors"
+      assert_select "#paper_body_help li", 4
+      assert_select "#paper_body_help", text: /conflicts of interest/
+      assert_select "textarea#paper_body[aria-describedby=?][placeholder=?]", "paper_body_help", "Your message to the editors"
+    end
   end
 end

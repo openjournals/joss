@@ -288,17 +288,25 @@ class Paper < ApplicationRecord
     return nil unless published?
     metadata['paper']['authors'].collect do |a|
       given_parts = [a['given_name'], a['middle_name']].compact.join(' ')
-      if given_parts.present?
-        "#{a['last_name']}, #{given_parts}"
-      else
-        a['last_name']
-      end
+      name = given_parts.present? ? "#{a['last_name']}, #{given_parts}" : a['last_name']
+      BibtexEncoder.encode_name(name)
     end.join(' and ')
   end
 
+  def bibtex_title
+    return nil unless published?
+    # Some stored titles contain HTML entities (e.g. "Fast &amp; flexible"), so
+    # decode them first or they'd come out as "\&amp;".
+    BibtexEncoder.encode_title(CGI.unescapeHTML(scholar_title.to_s))
+  end
+
+  # Citation keys must be plain ASCII with no spaces, so transliterate the
+  # first author's last name (falling back to the DOI suffix if nothing is left).
   def bibtex_key
     return nil unless published?
-    "#{metadata['paper']['authors'].first['last_name']}#{year}"
+    base = BibtexEncoder.key_fragment(metadata['paper']['authors'].first['last_name'])
+    base = BibtexEncoder.key_fragment(doi.to_s.split('/').last) if base.blank?
+    "#{base}#{year}"
   end
 
   def language_tags

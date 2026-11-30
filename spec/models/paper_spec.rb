@@ -617,5 +617,73 @@ describe Paper do
       expected_bibtex = "Smith, J."
       expect(paper.bibtex_authors).to eq(expected_bibtex)
     end
+
+    it "should encode accented characters as LaTeX commands" do
+      paper = create(:accepted_paper)
+      paper.metadata['paper']['authors'] = [
+        {'given_name' => 'Štefan', 'last_name' => 'Jaud'},
+        {'given_name' => 'Santiago', 'last_name' => 'Ospina De Los Ríos'},
+        {'given_name' => 'Jürgen', 'last_name' => 'Groß'},
+        {'given_name' => 'Paweł', 'last_name' => 'Øster'}
+      ]
+      paper.save!
+
+      expected_bibtex = "Jaud, {\\v{S}}tefan and Ospina De Los R{\\'{\\i}}os, Santiago and " \
+                        "Gro{\\ss}, J{\\\"{u}}rgen and {\\O}ster, Pawe{\\l}"
+      expect(paper.bibtex_authors).to eq(expected_bibtex)
+    end
+  end
+
+  describe "#bibtex_key" do
+    it "should be the first author's last name and the year" do
+      paper = create(:accepted_paper)
+      paper.metadata['paper']['authors'] = [{'given_name' => 'Štefan', 'last_name' => 'Jaud'}]
+
+      expect(paper.bibtex_key).to eq("Jaud#{paper.year}")
+    end
+
+    it "should strip spaces and accents" do
+      paper = create(:accepted_paper)
+      paper.metadata['paper']['authors'] = [{'given_name' => 'Santiago', 'last_name' => 'Ospina De Los Ríos'}]
+
+      expect(paper.bibtex_key).to eq("OspinaDeLosRios#{paper.year}")
+    end
+
+    it "should keep letters with stacked accents" do
+      paper = create(:accepted_paper)
+      paper.metadata['paper']['authors'] = [{'given_name' => 'Thị', 'last_name' => 'Nguyễn'}]
+
+      expect(paper.bibtex_key).to eq("Nguyen#{paper.year}")
+    end
+
+    it "should fall back to the DOI when the name can't be transliterated" do
+      paper = create(:accepted_paper, doi: "10.21105/joss.06836")
+      paper.metadata['paper']['authors'] = [{'given_name' => '明', 'last_name' => '王'}]
+
+      expect(paper.bibtex_key).to eq("joss06836#{paper.year}")
+    end
+  end
+
+  describe "#bibtex_title" do
+    it "should escape LaTeX special characters" do
+      paper = create(:accepted_paper)
+      paper.metadata['paper']['title'] = "R&D tools: 100% of my_package #1"
+
+      expect(paper.bibtex_title).to eq("R\\&D tools: 100\\% of my\\_package \\#1")
+    end
+
+    it "should leave inline math alone" do
+      paper = create(:accepted_paper)
+      paper.metadata['paper']['title'] = "Fast $k_{max}$ search for my_package"
+
+      expect(paper.bibtex_title).to eq("Fast $k_{max}$ search for my\\_package")
+    end
+
+    it "should decode HTML entities before escaping" do
+      paper = create(:accepted_paper)
+      paper.metadata['paper']['title'] = "PointClouds.jl: Fast &amp; flexible processing of lidar data"
+
+      expect(paper.bibtex_title).to eq("PointClouds.jl: Fast \\& flexible processing of lidar data")
+    end
   end
 end

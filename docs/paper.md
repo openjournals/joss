@@ -128,6 +128,24 @@ The date must be specified using the following format: `%e %B %Y`
 date: 9 October 2024
 ```
 
+### Reviewers
+
+The reviewers of your paper are listed in the published paper by their GitHub handle, taken from the review issue. Reviewers who want to be credited by name, with a link to their ORCID profile, add their details to a `reviewers` section with a pull request to your repository, after the review and before publication. Please merge these pull requests, and don't add reviewers' details yourself.
+
+``` yaml
+reviewers:
+  - github: janesmith
+    name: Jane Smith
+    orcid: 0000-0002-1825-0097
+  - github: jdoe
+    given-names: John
+    surname: Doe
+```
+
+- `github` (required) is the reviewer's GitHub handle on the review issue. Entries for anyone who is not a reviewer of the paper are ignored.
+- The name can be given as `name`, or in parts, as for [author names](#names).
+- `orcid` is optional. Reviewers with a valid ORCID iD are shown by name with an ORCID badge, linking to their ORCID profile; reviewers without one are shown by name, linking to their GitHub profile.
+
 ## Affiliations
 
 Each affiliation requires an `index` and `name`.

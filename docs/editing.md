@@ -188,6 +188,7 @@ Pre-publication steps:
 - Download the proof, check all references have DOIs, follow the links and check the references.
   - EditorialBot can help check references with the command `@editorialbot check references`
 - Proof-read the paper and ask authors to fix any remaining typos, badly formed citations, awkward wording, etc..
+- Offer the reviewers the option of being credited in the paper by name and ORCID, rather than by GitHub handle, using the [sample message](sample_messages.md#message-to-reviewers-and-authors-about-reviewer-credits). Reviewers who opt in open a pull request to the authors' repository adding their details to `paper.md`; once the authors have merged it, check the new proof shows their details correctly.
 - Ask the author to make a tagged release and archive, and report the version number and archive DOI in the review thread.
 
 Note that a new release is only necessary if the software changed during the course of the review. In particular, changes to the paper do not require creating a new release.

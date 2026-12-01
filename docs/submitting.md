@@ -223,7 +223,7 @@ See:
 [Enable a GitHub repository](https://help.zenodo.org/docs/github/enable-repository/), 
 [Archive a release from GitHub](https://help.zenodo.org/docs/github/archive-software/github-upload/)
 
-After creating the archival release:
+**Before** creating the archival release on GitHub:
 
 - Navigate to the [github settings page](https://zenodo.org/account/settings/github/),
 - Link your GitHub account, if it isn't already.
@@ -231,6 +231,13 @@ After creating the archival release:
   You may need to sync zenodo's list of repositories, 
   or [grant the zenodo GitHub app permissions](https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization) 
   if the repository is owned by an organization that has not granted permissions.
+- Create the archival release on GitHub: 
+  this will trigger the creation of the Zenodo deposit.
+- Edit the metadata of the Zenodo deposit. 
+  Zenodo extracts metadata from the release notes and git contributor history,
+  which is unlikely to match the metadata from your JOSS submission.
+  Submitters should review all metadata fields, 
+  but at minimum should ensure that the **title** and **authors** fields match the JOSS submission exactly.
 
 Zenodo will now automatically update its archived copy whenever a GitHub release is made.
 It is recommended to create a `CITATION.cff` file so the JOSS metadata is incorporated in future Zenodo deposits after the initial post-review deposit.

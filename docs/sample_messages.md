@@ -93,25 +93,23 @@ I can then move forward with recommending acceptance of the submission.
 
 ## Message to reviewers and authors about reviewer credits
 
-Reviewers are listed in the published paper by their GitHub handle. They can instead be credited by name, with a link to their ORCID profile, if the authors add their details to the paper (see [Reviewers](paper.md#reviewers)). Post this in the `REVIEW` issue once the reviewers have recommended acceptance:
+Reviewers are listed in the published paper by their GitHub handle. They can instead be credited by name, with a link to their ORCID profile, by adding their details to the paper's `paper.md` file (see [Reviewers](paper.md#reviewers)). Reviewers do this themselves, with a pull request to the authors' repository. Post this in the `REVIEW` issue once the reviewers have recommended acceptance:
 
 ````
 :wave: @reviewer1 @reviewer2 – thank you for reviewing this submission! You can be credited in the published paper by name, with a link to your ORCID profile, instead of by your GitHub handle.
 
-If you would like this, please reply here with the name you'd like shown on the paper and, optionally, your ORCID iD. This is entirely optional: if you don't reply, you'll be listed by your GitHub handle as usual.
-
-@authorname – once the reviewers have replied, please add a `reviewers` section to the YAML header of your `paper.md` with their details, for example:
+This is entirely optional: if you do nothing, you'll be listed by your GitHub handle as usual. If you would like to be credited by name, please open a pull request to the authors' repository that adds your details to the YAML header of `paper.md`, on the branch the paper is on (the repository and branch are listed at the top of this issue):
 
 ```yaml
 reviewers:
-  - github: reviewer1
-    name: Jane Smith
-    orcid: 0000-0002-1825-0097
-  - github: reviewer2
-    name: John Doe
+  - github: your-github-handle
+    name: Your Name
+    orcid: 0000-0000-0000-0000
 ```
 
-Only include reviewers who have asked to be credited by name. Each `github` value must be that reviewer's GitHub handle on this review.
+If another reviewer has already added a `reviewers` section, add your entry to it. The `github` value must be your GitHub handle, and `orcid` is optional. Please mention this issue in your pull request so we can find it.
+
+@authorname – please merge any such pull requests from the reviewers. Please don't add reviewers' details yourself.
 ````
 
 ## Rejection due to out of scope/failing substantial scholarly effort test

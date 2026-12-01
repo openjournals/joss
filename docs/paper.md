@@ -130,7 +130,7 @@ date: 9 October 2024
 
 ### Reviewers
 
-The reviewers of your paper are listed in the published paper by their GitHub handle, taken from the review issue. Reviewers who want to be credited by name, with a link to their ORCID profile, can ask you to add their details in a `reviewers` section, after the review and before publication. Only add reviewers who have asked to be credited this way.
+The reviewers of your paper are listed in the published paper by their GitHub handle, taken from the review issue. Reviewers who want to be credited by name, with a link to their ORCID profile, add their details to a `reviewers` section with a pull request to your repository, after the review and before publication. Please merge these pull requests, and don't add reviewers' details yourself.
 
 ``` yaml
 reviewers:

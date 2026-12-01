@@ -91,6 +91,29 @@ At this point could you:
 I can then move forward with recommending acceptance of the submission.
 ```
 
+## Message to reviewers and authors about reviewer credits
+
+Reviewers are listed in the published paper by their GitHub handle. They can instead be credited by name, with a link to their ORCID profile, if the authors add their details to the paper (see [Reviewers](paper.md#reviewers)). Post this in the `REVIEW` issue once the reviewers have recommended acceptance:
+
+````
+:wave: @reviewer1 @reviewer2 – thank you for reviewing this submission! You can be credited in the published paper by name, with a link to your ORCID profile, instead of by your GitHub handle.
+
+If you would like this, please reply here with the name you'd like shown on the paper and, optionally, your ORCID iD. This is entirely optional: if you don't reply, you'll be listed by your GitHub handle as usual.
+
+@authorname – once the reviewers have replied, please add a `reviewers` section to the YAML header of your `paper.md` with their details, for example:
+
+```yaml
+reviewers:
+  - github: reviewer1
+    name: Jane Smith
+    orcid: 0000-0002-1825-0097
+  - github: reviewer2
+    name: John Doe
+```
+
+Only include reviewers who have asked to be credited by name. Each `github` value must be that reviewer's GitHub handle on this review.
+````
+
 ## Rejection due to out of scope/failing substantial scholarly effort test
 
 (Note that rejections are handled by EiCs and not individual editors).

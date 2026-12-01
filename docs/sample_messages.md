@@ -107,7 +107,7 @@ reviewers:
     orcid: 0000-0000-0000-0000
 ```
 
-If another reviewer has already added a `reviewers` section, add your entry to it. The `github` value must be your GitHub handle, and `orcid` is optional. Please mention this issue in your pull request so we can find it.
+If another reviewer has already added a `reviewers` section, add your entry to it. The `github` value must be your GitHub handle, and `orcid` is optional. Instead of `name`, you can give your name in parts (e.g., `given-names` and `surname`) if it needs to be formatted a particular way; see the [JOSS documentation on names](https://joss.readthedocs.io/en/latest/paper.html#names) for the supported fields. Please mention this issue in your pull request so we can find it.
 
 @authorname – please merge any such pull requests from the reviewers. Please don't add reviewers' details yourself.
 ````

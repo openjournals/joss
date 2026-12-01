@@ -55,14 +55,6 @@ If you need a generic paper file suitable for preprint servers (arXiv-like) you 
 @editorialbot generate preprint
 ```
 
-### Finding reviewers
-
-Sometimes submitting authors suggest people the think might be appropriate to review their submission. If you want the link to the current list of JOSS reviewers, type the following in the review thread:
-
-```text
-@editorialbot list reviewers
-```
-
 ## Reviewers checklist command
 
 Once a user is assigned as reviewer and the review has started, the reviewer must type the following to get a review checklist:
@@ -81,17 +73,9 @@ Editors can either assign themselves or other editors as the editor of a submiss
 
 ```text
 @editorialbot assign @editorname as editor
+or
+@editorialbot assign me as editor
 ```
-
-### Inviting an editor
-
-EditorialBot can be used by EiCs to send email invites to registered editors as follows:
-
-```text
-@editorialbot invite @editorname as editor
-```
-
-This will send an automated email to the editor with a link to the GitHub `pre-review` issue.
 
 ### Adding and removing reviewers
 
@@ -149,7 +133,7 @@ Most units of times are understood by EditorialBot e.g. `hour/hours/day/days/wee
 
 ### Setting the software archive
 
-When a submission is accepted, we ask that the authors to create an archive (on [Zenodo](https://zenodo.org/), [fig**share**](https://figshare.com/), or other) and post the archive DOI in the `REVIEW` issue. The editor should ask `@editorialbot` to add the archive to the issue as follows:
+When a submission is accepted, we ask that the authors to create an archive (on [Zenodo](https://zenodo.org/), [fig**share**](https://figshare.com/), or other) and post the archive DOI in the `REVIEW` issue. If using a service such as Zenodo that provides a DOI for the concept, e.g. all versions, as well as a version for the specific version, use the DOI from the specific version that was reviewed. The editor should ask `@editorialbot` to add the archive to the issue as follows:
 
 ```text
 @editorialbot set 10.0000/zenodo.00000 as archive
@@ -231,7 +215,17 @@ On issuing this command, EditorialBot will also check the references of the pape
 
 ## EiC-only commands
 
-Only the JOSS editors-in-chief can accept, reject or withdraw papers.
+Only the JOSS editors-in-chief can invite editors, and accept, reject or withdraw papers.
+
+### Inviting an editor
+
+EditorialBot can be used by EiCs to send email invites to registered editors as follows:
+
+```text
+@editorialbot invite @editorname as editor
+```
+
+This will send an automated email to the editor with a link to the GitHub `pre-review` issue.
 
 ### Accepting a paper
 
@@ -282,9 +276,6 @@ JOSS editors-in-chief can withdraw a submission with the following command:
 
 # Remove from this issue's reviewers list
 @editorialbot remove @username from reviewers
-
-# Get a list of all editors's GitHub handles
-@editorialbot list editors
 
 # Assign a user as the editor of this submission
 @editorialbot assign @username as editor
@@ -346,9 +337,6 @@ JOSS editors-in-chief can withdraw a submission with the following command:
 
 # Flag submission with questionable scope
 @editorialbot query scope
-
-# Get a link to the complete list of reviewers
-@editorialbot list reviewers
 
 # Open the review issue
 @editorialbot start review

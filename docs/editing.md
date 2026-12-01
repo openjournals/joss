@@ -84,7 +84,7 @@ It's also worth re-checking the pre-review screening gates that the track EiC sh
 
 - Editors can get a checklist of the final steps using the `@editorialbot create post-review checklist` command
 - Make a final check of the paper with `@editorialbot generate pdf` and that all references have DOIs (where appropriate) with `@editorialbot check references`.
-- If everything looks good, ask the author to make a new release (if possible) of the software being reviewed and deposit a new archive of the software with Zenodo or figshare. Ask them to share the new version number. Update the review thread with this archive DOI: `@editorialbot set 10.5281/zenodo.xxxxxx as archive`, and with this version: `@editorialbot set <version> as version`.
+- If everything looks good, ask the author to make a new release (if possible) of the software being reviewed and deposit a new archive of the software with Zenodo or figshare. Ask them to share the new version number. (If using a service such as Zenodo that provides a DOI for the concept, e.g. all versions, as well as a version for the specific version, this should be the DOI from the specific version that was reviewed.) Update the review thread with this archive DOI: `@editorialbot set 10.xxx/yyy as archive`, and with this version: `@editorialbot set <version> as version`.
 - Finally, use `@editorialbot recommend-accept` on the review thread to ping the `@openjournals/joss-eics` team letting them know the paper is ready to be accepted.
 
 **Step 13: Celebrate publication! Tweet! Thank reviewers! Say thank you on issue**
@@ -132,6 +132,7 @@ To recruit reviewers, the handling editor can mention them in the `PRE-REVIEW` i
 
 - It is rare that all reviewers have the expertise to cover all aspects of a submission (e.g., knows the language really well and knows the scientific discipline well). As such, a good practice is to try and make sure that between the two or three reviewers, all aspects of the submission are covered.
 - Selection and assignment of reviewers should adhere to the [JOSS COI policy](https://joss.readthedocs.io/en/latest/reviewer_guidelines.html#joss-conflict-of-interest-policy).
+- Occasionally people volunteer to review directly in a `PRE-REVIEW` or `REVIEW` thread. Treat these offers with the same caution as author-suggested reviewers: because you didn't select them, you must independently verify their expertise and check for conflicts of interest (including the possibility that they were recruited by the authors) before considering accepting them. By default, you should point them to the [reviewer application](https://reviewers.joss.theoj.org), and select reviewers yourself, unless you are extremely confident that they are a good fit for this particular review. And if they have volunteered for multiple submissions at the same time, you should never accept them. 
 
 **Potential ways to find reviewers**
 
@@ -176,7 +177,7 @@ Sometimes you'll need to add a new reviewer once the main review (i.e. post pre-
 
 ## Post-review
 
-When a submission is ready to be accepted, we ask that the authors issue a new tagged release of the software (if changed), and archive it (on [Zenodo](https://zenodo.org/), [fig**share**](https://figshare.com/), or other). The authors then post the version number and archive DOI in the `REVIEW` issue. The handling editor executes the pre-publication steps, and pings the Track Editor-in-Chief for final processing.
+When a submission is ready to be accepted, we ask that the authors issue a new tagged release of the software (if changed), and archive it (on [Zenodo](https://zenodo.org/), [fig**share**](https://figshare.com/), or other). The authors then post the version number and DOI for the archive of the software associated with that specific tag in the `REVIEW` issue. The handling editor executes the pre-publication steps, and pings the Track Editor-in-Chief for final processing.
 
 Optionally you can ask EditorialBot to generate a checklist with all the post-review steps running the command: `@editorialbot create post-review checklist`
 
@@ -194,7 +195,7 @@ Note that a new release is only necessary if the software changed during the cou
 - Check the archive deposit has the correct metadata (title and author list)
   - In most situations, the two author lists should match. Authors and editors should review the two, and any differences need to be explained.
     - Other contributors can be present (and they should be marked as such, if possible).
-  - Check that the all authors of the paper are in the archive metadata.
+  - Check that all authors of the paper are in the archive metadata.
   - Eventually, ask for the reason why the two lists differ.
 - Run `@editorialbot set <doi> as archive`.
 - Run `@editorialbot set <v1.x.x> as version` if the version was updated.
@@ -251,6 +252,7 @@ aas-journal: Astrophysical Journal <- The name of the AAS journal.
 
 If a paper has already been reviewed and accepted by rOpenSci or pyOpenSci, the streamlined JOSS review process is:
 
+- Check that the submission meets JOSS’s scope and significance requirements
 - Assign yourself as editor and reviewer
 - Add a comment in the pre-review issue pointing to the rOpenSci or pyOpenSci review
 - Add the rOpenSci/pyOpenSci label to the pre-review issue

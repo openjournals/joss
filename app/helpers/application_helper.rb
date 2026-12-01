@@ -2,6 +2,17 @@ module ApplicationHelper
   include SettingsHelper
   include Pagy::Frontend
 
+  # Paper title with any supported LaTeX (e.g. "H$_3^+$") rendered as HTML
+  def title_html(title)
+    TitleFormatter.html(title)
+  end
+
+  # Paper title as Unicode plain text (e.g. "H₃⁺"), for <title>, meta tags and feeds.
+  # Also used for citation strings, which embed the title and are copied as text.
+  def title_text(title)
+    TitleFormatter.plain(title)
+  end
+
   def flash_class_for(flash_level)
     case flash_level
     when 'error'

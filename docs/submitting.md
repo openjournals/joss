@@ -6,7 +6,7 @@ But please read these instructions carefully for a streamlined submission.
 ## Submission requirements
 
 - The software must be open source as per the [OSI definition](https://opensource.org/osd).
-- The software must be hosted at a location where users can browse the source code files, open issues, and propose code changes without manual approval of (or payment for) accounts
+- The software must be hosted at a location where users can browse the source code files, open issues, and propose code changes without manual approval of (or payment for) accounts.
 - The software must have an **obvious** research application.
 - You must be a major contributor to the software you are submitting, and have a GitHub account to participate in the review process.
 - Your paper must not focus on new research results accomplished with the software.
@@ -15,10 +15,12 @@ But please read these instructions carefully for a streamlined submission.
 
 In addition, the software associated with your submission must:
 
-- Be stored in a repository that can be cloned without registration.
-- Be stored in a repository where the software source files are browsable online without registration.
-- Have an issue tracker that is readable without registration.
-- Permit individuals to create issues/file tickets against your repository.
+- Be stored in a repository that can be cloned without registration
+- Be stored in a repository where the software source files are browsable online without registration
+- Have an issue tracker that is readable without registration
+- Permit individuals to create issues/file tickets against your repository
+
+Finally, please review the [JOSS review criteria](https://joss.readthedocs.io/en/latest/review_criteria.html) and the [JOSS review checklist](https://joss.readthedocs.io/en/latest/review_checklist.html), and ensure that your submission meets them.
 
 ### What we mean by research software
 
@@ -26,11 +28,11 @@ JOSS publishes articles about research software. This definition includes softwa
 
 ### Scope and significance
 
-JOSS publishes articles about software that demonstrates clear research impact or credible scholarly significance. Your software should represent a meaningful contribution to the research community rather than being a one-off tool for a single analysis. Whether or not you use AI assistance in your development, submissions should demonstrate the irreplaceable human contributions: problem framing, key design decisions, thoughtful architectural choices, and practices that make software usable and sustainable for others.
+JOSS publishes articles about software that has demonstrated clear research impact. Your software should represent a meaningful contribution to the research community rather than being a one-off tool for a single analysis. Whether or not you use AI assistance in your development, submissions should demonstrate the irreplaceable human contributions: problem framing, key design decisions, thoughtful architectural choices, and practices that make software usable and sustainable for others.
 
 Some factors that may be considered by editors and reviewers when evaluating scope and significance include:
 
-- **Research impact:** Evidence of publications or analyses using the software, external adopters or integrations, or credible near-term significance demonstrated through comparative benchmarks and reproducible reference materials.
+- **Research impact:** Evidence of publications or analyses using the software, external adopters or integrations.
 - **Design thinking:** Meaningful architectural decisions and trade-offs considered. We particularly value work that builds upon or extends existing software ecosystems rather than reinventing solutions where quality alternatives already exist.
 - **Open development practices:** Sustained development over time with evidence of collaborative effort, public development history, comprehensive testing, clear documentation, and pathways for community contribution.
 - Whether a potential user can easily install, understand, and test the software. (If your software is new, please be sure a colleague has tried it.)
@@ -53,9 +55,9 @@ will not be accepted. We run automated checks on commit distribution — a repo 
 
 **2. Demonstrated research impact**
 
-There must be evidence that the software is being used for research — at minimum by the developers themselves, and ideally by others. Acceptable signals include: references in published papers or preprints, DOIs linking to the software, documented adoption by other research groups, or clear integration into research workflows.
+There **must be evidence that the software is being used for research** — at minimum by the developers themselves, and ideally by others. Acceptable signals include: references in published papers or preprints, documented adoption by other research groups, or clear integration into research workflows. Adoption in currently private workflows (e.g., not shared publicly before an experiment's first papers and/or data releases) is acceptable but must be demonstrated to the editorial team.
 
-Aspirational statements about future use are not sufficient.
+Aspirational statements about future use are not sufficient; JOSS will not publish papers that are meant to advertise software that is not yet being used in research.
 
 **3. Good open source practices**
 
@@ -180,7 +182,9 @@ Upon successful completion of the review, the editor will ask the submitter to d
 
 - The submitter will make a tagged, archival release of the software in the GitHub or other[^otherforges] repository(ies) (see [below](#archiving-the-submission)).
 - The submitter will deposit the archival release in a research data repository. The repository will accept the release and its associated metadata, and will provide a DOI for the deposit. 
-- The submitter will then update the review issue thread to provide the version number of the release and the DOI from the data research data repository to the editor.
+- The submitter will then update the review issue thread to provide to the editor:
+  - The version number of the release and 
+  - The DOI from the research data repository archive associated with that specific tag.
 - After we assign a DOI for your accepted JOSS paper, its metadata is deposited with CrossRef and listed on the JOSS website.
 - The review issue will be closed, and an automatic post from [@JOSS at Mastodon](https://fosstodon.org/@joss) will announce it!
 

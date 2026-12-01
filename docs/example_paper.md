@@ -1,11 +1,10 @@
 # Example Paper
 
-This example `paper.md` is adapted from _Gala: A Python package for galactic dynamics_ by Adrian M. Price-Whelan [http://doi.org/10.21105/joss.00388](http://doi.org/10.21105/joss.00388).
-
 For a complete description of available options to describe author names [see here](author-names).
 
 ```markdown
 ---
+# Use plain text in the title; do not use backticks for code formatting.
 title: 'Gala: A Python package for galactic dynamics'
 tags:
   - Python
@@ -39,8 +38,12 @@ affiliations:
 date: 13 August 2017
 bibliography: paper.bib
 
-# Optional fields if submitting to a AAS journal too, see this blog post:
+# Optional fields for papers that are part of a joint submission.
+# For example, submitting to a AAS journal too, see this blog post:
 # https://blog.joss.theoj.org/2018/12/a-new-collaboration-with-aas-publishing
+#
+# If you are not making a joint submission you should remove these lines.
+#
 aas-doi: 10.3847/xxxxx <- update this with the DOI from AAS once you know it.
 aas-journal: Astrophysical Journal <- The name of the AAS journal.
 ---

@@ -53,6 +53,12 @@ Many thanks!
 :wave: @reviewer1, @reviewer2, @reviewer3, @reviewer4, would any of you be willing to review this submission for JOSS? We carry out our checklist-driven reviews here in GitHub issues and follow these guidelines: https://joss.readthedocs.io/en/latest/review_criteria.html. Please be so kind to let me know even if you're not interested, so that I can start looking for other reviewers.
 ```
 
+## Response to an unsolicited offer to review
+
+```
+Thanks so much for your interest in reviewing for JOSS! To keep our review process rigorous, reviewers are selected by the handling editor rather than self-nominated on submission threads. If you'd like to review for JOSS, please sign up at https://reviewers.joss.theoj.org — we're always looking for reviewers and would love to have you in our reviewer database.
+```
+
 ## Message to reviewers at the start of a review
 
 ```
@@ -129,3 +135,14 @@ submission doesn't yet meet one or more of our [pre-review screening criteria](h
 
 This is a "not yet" rather than a final rejection. We'd encourage you to address these gaps, continue developing openly, and resubmit in six months or more. When you do resubmit, please note in your submission what has changed and reference this issue.
 ```
+
+
+
+## Post-rejection: submitter asks JOSS to remove a (pre)review issue
+
+AEiCs should use this if a submitter requests that JOSS remove a pre-review and/or review issue of a submission that has been rejected.
+
+```
+JOSS’s policy is that reviews (and pre-reviews) are part of the record of JOSS’s interaction with projects and people, and these records can be important to preserve for future interactions, as well as for understanding the scholarly literature and its processes.
+```
+

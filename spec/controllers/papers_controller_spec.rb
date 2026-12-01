@@ -43,80 +43,6 @@ describe PapersController, type: :controller do
     end
   end
 
-  describe "Paper rejection" do
-    it "should work for an AEiC" do
-      aeic_user = create(:user, editor: create(:board_editor))
-      allow(controller).to receive_message_chain(:current_user).and_return(aeic_user)
-      submitted_paper = create(:paper, state: 'submitted')
-
-      post :reject, params: {id: submitted_paper.sha}
-      expect(response).to be_redirect # as it's rejected the paper
-      expect(Paper.rejected.count).to eq(1)
-    end
-
-    it "should fail for a standard editor" do
-      editor = create(:user, editor: create(:editor))
-      allow(controller).to receive_message_chain(:current_user).and_return(editor)
-      submitted_paper = create(:paper, state: 'submitted')
-
-      post :reject, params: {id: submitted_paper.sha}
-      expect(response).to be_redirect # as it's rejected the paper
-      expect(Paper.rejected.count).to eq(0)
-    end
-
-    it "should fail for a standard user" do
-      user = create(:user)
-      allow(controller).to receive_message_chain(:current_user).and_return(user)
-      submitted_paper = create(:paper, state: 'submitted')
-
-      post :reject, params: {id: submitted_paper.sha}
-      expect(response).to be_redirect # as it's rejected the paper
-      expect(Paper.rejected.count).to eq(0)
-    end
-  end
-
-  describe "Paper withdrawing" do
-    it "should work for an AEiC" do
-      aeic_user = create(:user, editor: create(:board_editor))
-      allow(controller).to receive_message_chain(:current_user).and_return(aeic_user)
-      submitted_paper = create(:paper, state: 'submitted')
-
-      post :withdraw, params: {id: submitted_paper.sha}
-      expect(response).to be_redirect # as it's rejected the paper
-      expect(Paper.withdrawn.count).to eq(1)
-    end
-
-    it "should fail for a user who doesn't own the paper" do
-      user = create(:user)
-      allow(controller).to receive_message_chain(:current_user).and_return(user)
-      submitted_paper = create(:paper, state: 'submitted')
-
-      post :withdraw, params: {id: submitted_paper.sha}
-      expect(response).to be_redirect
-      expect(Paper.withdrawn.count).to eq(0)
-    end
-
-    it "should fail for editors" do
-      editor = create(:user, editor: create(:editor))
-      allow(controller).to receive_message_chain(:current_user).and_return(editor)
-      submitted_paper = create(:paper, state: 'submitted')
-
-      post :withdraw, params: {id: submitted_paper.sha}
-      expect(response).to be_redirect
-      expect(Paper.withdrawn.count).to eq(0)
-    end
-
-    it "should work for a user who owns the paper" do
-      user = create(:user)
-      allow(controller).to receive_message_chain(:current_user).and_return(user)
-      submitted_paper = create(:paper, state: 'submitted', submitting_author: user)
-
-      post :withdraw, params: {id: submitted_paper.sha}
-      expect(response).to be_redirect
-      expect(Paper.withdrawn.count).to eq(1)
-    end
-  end
-
   describe "POST #create" do
 
     it "LOGGED IN responds with success" do
@@ -152,6 +78,37 @@ describe PapersController, type: :controller do
       post :create, params: {paper: paper_params}
 
       expect(response.body).to match /Your paper could not be saved/
+      expect(Paper.count).to eq(paper_count)
+    end
+
+    it "LOGGED IN from a blocked repository owner responds with a generic error" do
+      create(:blocklist_entry, value: "github.com/spammer")
+      user = create(:user)
+      allow(controller).to receive_message_chain(:current_user).and_return(user)
+      paper_count = Paper.count
+
+      paper_params = { title: "Totally legit", body: "something", repository_url: "https://github.com/spammer/thing",
+                       software_version: "v1.0.1", submission_kind: "new", track_id: create(:track).id }
+      post :create, params: {paper: paper_params}
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response.body).to match /unable to accept this submission/
+      expect(response.body).to_not match /block/i
+      expect(Paper.count).to eq(paper_count)
+    end
+
+    it "LOGGED IN with a blocked ORCID responds with a generic error" do
+      create(:blocked_orcid, value: "0000-0000-0000-1234")
+      user = create(:user, uid: "0000-0000-0000-1234")
+      allow(controller).to receive_message_chain(:current_user).and_return(user)
+      paper_count = Paper.count
+
+      paper_params = { title: "Totally legit", body: "something", repository_url: "https://github.com/openjournals/joss",
+                       software_version: "v1.0.1", submission_kind: "new", track_id: create(:track).id }
+      post :create, params: {paper: paper_params}
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response.body).to match /unable to accept this submission/
       expect(Paper.count).to eq(paper_count)
     end
 
@@ -473,6 +430,41 @@ describe PapersController, type: :controller do
       expect(response).to be_successful
     end
 
+    it "renders inside the application layout exactly once" do
+      allow(controller).to receive(:current_user).and_return(aeic_user)
+      get :admin, params: { id: paper.sha }
+
+      expect(response.body.scan("<!DOCTYPE html>").size).to eq(1)
+      expect(response.body.scan("Log out").size).to eq(1)
+      expect(response.body).to include("<title>The Journal of Open Source Software: Admin – #{paper.title}</title>")
+    end
+
+    it "offers block list actions for the author's ORCID, the repository and its owner" do
+      allow(controller).to receive(:current_user).and_return(aeic_user)
+      get :admin, params: { id: paper.sha }
+
+      expect(response.body).to have_button("Block all")
+      expect(response.body).to have_css("#blocklist-actions li", text: "ORCID iD 0000-0000-0000-1234")
+      expect(response.body).to have_css("#blocklist-actions li", text: "Email john@apple.com")
+      expect(response.body).to have_css("#blocklist-actions li", text: "All repositories under github.com/arfon")
+      expect(response.body).to have_button("Block author's ORCID iD (#{paper.submitting_author.uid})")
+      expect(response.body).to have_button("Block author's email (#{paper.submitting_author.email})")
+      expect(response.body).to have_button("Block this repository")
+      expect(response.body).to have_button("Block all repositories under github.com/arfon")
+    end
+
+    it "shows what is already blocked instead of the buttons" do
+      paper # create the paper before its owner is blocked
+      create(:blocklist_entry, value: "github.com/arfon")
+      allow(controller).to receive(:current_user).and_return(aeic_user)
+      get :admin, params: { id: paper.sha }
+
+      expect(response.body).to have_content("Already blocked:")
+      expect(response.body).to have_css("#blocklist-actions", text: "repository.")
+      expect(response.body).to_not have_button("Block this repository")
+      expect(response.body).to have_button("Block author's ORCID iD (#{paper.submitting_author.uid})")
+    end
+
     it "returns 404 for an unknown SHA" do
       allow(controller).to receive(:current_user).and_return(aeic_user)
       get :admin, params: { id: "nonexistentsha" }
@@ -483,6 +475,102 @@ describe PapersController, type: :controller do
       allow(controller).to receive(:current_user).and_return(aeic_user)
       get :admin, params: { doi: "10.21105/joss.99999" }
       expect(response.status).to eq(404)
+    end
+  end
+
+  describe "#change_state" do
+    let(:aeic_user) { create(:user, editor: create(:board_editor)) }
+    let(:rejected_paper) { create(:paper, state: 'rejected', meta_review_issue_id: 1234, review_issue_id: 5678) }
+
+    it "redirects when not logged in" do
+      post :change_state, params: { id: rejected_paper.sha, state: 'review_pending' }
+      expect(response).to be_redirect
+      expect(rejected_paper.reload.state).to eq('rejected')
+    end
+
+    it "is not accessible to a standard editor" do
+      editor = create(:user, editor: create(:editor))
+      allow(controller).to receive(:current_user).and_return(editor)
+
+      post :change_state, params: { id: rejected_paper.sha, state: 'review_pending' }
+      expect(response).to be_redirect
+      expect(rejected_paper.reload.state).to eq('rejected')
+    end
+
+    it "is not accessible to the submitting author" do
+      author = create(:user)
+      paper = create(:paper, state: 'rejected', user_id: author.id, meta_review_issue_id: 1234)
+      allow(controller).to receive(:current_user).and_return(author)
+
+      post :change_state, params: { id: paper.sha, state: 'review_pending' }
+      expect(response).to be_redirect
+      expect(paper.reload.state).to eq('rejected')
+    end
+
+    it "allows an AEiC to move a rejected paper back to review_pending" do
+      allow(controller).to receive(:current_user).and_return(aeic_user)
+
+      post :change_state, params: { id: rejected_paper.sha, state: 'review_pending' }
+      expect(response).to be_redirect
+      expect(flash[:notice]).to eq("Paper state changed from 'rejected' to 'review_pending'.")
+      expect(rejected_paper.reload.state).to eq('review_pending')
+    end
+
+    it "allows an AEiC to move a rejected paper back to under_review" do
+      allow(controller).to receive(:current_user).and_return(aeic_user)
+
+      post :change_state, params: { id: rejected_paper.sha, state: 'under_review' }
+      expect(response).to be_redirect
+      expect(rejected_paper.reload.state).to eq('under_review')
+    end
+
+    it "allows an AEiC to mark a paper as rejected or withdrawn" do
+      allow(controller).to receive(:current_user).and_return(aeic_user)
+      paper = create(:paper, state: 'review_pending', meta_review_issue_id: 1234)
+
+      post :change_state, params: { id: paper.sha, state: 'rejected' }
+      expect(paper.reload.state).to eq('rejected')
+
+      post :change_state, params: { id: paper.sha, state: 'withdrawn' }
+      expect(paper.reload.state).to eq('withdrawn')
+    end
+
+    it "refuses to move a paper to review_pending when it has no pre-review issue" do
+      allow(controller).to receive(:current_user).and_return(aeic_user)
+      paper = create(:paper, state: 'rejected', meta_review_issue_id: nil)
+
+      post :change_state, params: { id: paper.sha, state: 'review_pending' }
+      expect(response).to be_redirect
+      expect(flash[:error]).to match(/without a pre-review issue/)
+      expect(paper.reload.state).to eq('rejected')
+    end
+
+    it "refuses to move a paper to under_review when it has no review issue" do
+      allow(controller).to receive(:current_user).and_return(aeic_user)
+      paper = create(:paper, state: 'rejected', meta_review_issue_id: 1234, review_issue_id: nil)
+
+      post :change_state, params: { id: paper.sha, state: 'under_review' }
+      expect(response).to be_redirect
+      expect(flash[:error]).to match(/without a review issue/)
+      expect(paper.reload.state).to eq('rejected')
+    end
+
+    it "refuses publication states and unknown states" do
+      allow(controller).to receive(:current_user).and_return(aeic_user)
+
+      %w(accepted retracted superceded bogus).each do |bad_state|
+        post :change_state, params: { id: rejected_paper.sha, state: bad_state }
+        expect(response).to be_redirect
+        expect(flash[:error]).to match(/cannot be manually set/)
+        expect(rejected_paper.reload.state).to eq('rejected')
+      end
+    end
+
+    it "refuses a no-op change to the current state" do
+      allow(controller).to receive(:current_user).and_return(aeic_user)
+
+      post :change_state, params: { id: rejected_paper.sha, state: 'rejected' }
+      expect(flash[:error]).to match(/already 'rejected'/)
     end
   end
 
@@ -539,6 +627,23 @@ describe PapersController, type: :controller do
       paper.reload
       expect(paper.metadata['paper']['title']).to eq("New title")
       expect(paper.metadata['paper']['tags']).to eq(["foo", "bar"])
+    end
+
+    it "allows an AEiC to update languages" do
+      allow(controller).to receive(:current_user).and_return(aeic_user)
+
+      post :update_metadata, params: { id: paper.sha, languages: "C++, Python, CMake" }
+      expect(response).to be_redirect
+      expect(flash[:notice]).to be_present
+      expect(paper.reload.metadata['paper']['languages']).to eq(["C++", "Python", "CMake"])
+    end
+
+    it "does not update languages if the param is blank" do
+      allow(controller).to receive(:current_user).and_return(aeic_user)
+      original_languages = paper.metadata['paper']['languages']
+
+      post :update_metadata, params: { id: paper.sha, languages: "" }
+      expect(paper.reload.metadata['paper']['languages']).to eq(original_languages)
     end
 
     it "allows an AEiC to update the citation string" do
@@ -607,6 +712,34 @@ describe PapersController, type: :controller do
 
       expect(response).to be_successful
       expect(flash.now[:error]).to match(/temporarily unavailable/)
+    end
+  end
+
+  describe "GET #filter by tag" do
+    # Stands in for a Searchkick::Results object: the controller passes it to
+    # Pagy.new_from_searchkick and the view iterates over it.
+    let(:empty_search_results) do
+      instance_double(Searchkick::Results,
+                      total_count: 0,
+                      options: { page: 1, per_page: 10 }).tap do |results|
+        allow(results).to receive(:each)
+        allow(results).to receive(:size).and_return(0)
+        allow(results).to receive(:to_ary).and_return([])
+      end
+    end
+
+    # Searchkick's default misspellings setting applies an edit distance of 1 to
+    # short terms, so a search for a tag like "CWL" also matched papers tagged
+    # "OWL", "CTL" or "CSL". See https://github.com/openjournals/joss/issues/1536
+    it "disables misspellings/fuzzy matching when filtering by tag" do
+      expect(Paper).to receive(:search).with(
+        "CWL",
+        hash_including(fields: [:tags, :title], misspellings: false)
+      ).and_return(empty_search_results)
+
+      get :filter, params: { tag: "CWL" }
+
+      expect(response).to be_successful
     end
   end
 

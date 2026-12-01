@@ -30,6 +30,7 @@ class Paper < ApplicationRecord
           inverse_of: :retracted_paper
 
   has_many :invitations
+  has_many :issue_comments, dependent: :delete_all
   has_many :notes
   has_many :votes
   has_many :in_scope_votes,
@@ -70,13 +71,25 @@ class Paper < ApplicationRecord
     end
 
     event :withdraw do
-      transitions to: :withdrawn
+      transitions to: :withdrawn, after: :expire_invitations
     end
 
     event :retract do
       transitions to: :retracted
     end
   end
+
+  # States an AEiC may set directly from the web UI to bring a paper back in
+  # sync with what happened on GitHub (e.g. a rejection that was reversed).
+  # Publication states (accepted, retracted, superceded) are excluded as they
+  # have side effects well beyond the state column.
+  MANUALLY_ASSIGNABLE_STATES = [
+    "submitted",
+    "review_pending",
+    "under_review",
+    "rejected",
+    "withdrawn"
+  ].freeze
 
   VISIBLE_STATES = [
     "accepted",
@@ -146,7 +159,12 @@ class Paper < ApplicationRecord
   validates :kind, inclusion: { in: Rails.application.settings["paper_types"] }, allow_nil: true
   validates :submission_kind, inclusion: { in: SUBMISSION_KINDS, message: "You must select a submission type" }, allow_nil: false
   validates_format_of :repository_url, with: /\Ahttps?:\/\/\S+\z/i, on: :create, message: "Repository URL must be a single http(s) URL with no whitespace"
+  validate :check_blocklist, on: :create, unless: :is_a_retraction_notice?
   validate :check_repository_address, on: :create, unless: Proc.new {|paper| Rails.env.development? || paper.is_a_retraction_notice?}
+
+  # Deliberately vague: we don't want to tell a spammer which of their details
+  # tripped the block.
+  BLOCKED_SUBMISSION_MESSAGE = "We're unable to accept this submission. If you believe this is an error, please contact the editorial team."
 
   def notify_editors
     Notifications.submission_email(self).deliver_now unless self.is_a_retraction_notice?
@@ -211,6 +229,10 @@ class Paper < ApplicationRecord
     retraction_for_id.present?
   end
 
+  def submitted_by?(user)
+    user.present? && user_id == user.id
+  end
+
   def invite_editor(editor_handle)
     return false unless editor = Editor.find_by_login(editor_handle)
     Notifications.editor_invite_email(self, editor).deliver_now
@@ -219,6 +241,37 @@ class Paper < ApplicationRecord
 
   def expire_invitations
     Invitation.expire_all_for_paper(self)
+  end
+
+  # Directly set the paper's state, bypassing the AASM events. This is a repair
+  # tool for AEiCs when the JOSS record has drifted from GitHub (the normal
+  # reject/withdraw path is editorialbot). Returns false with an error on the
+  # record if the target state isn't allowed or doesn't make sense for this
+  # paper.
+  def change_state_to(new_state)
+    new_state = new_state.to_s
+
+    unless MANUALLY_ASSIGNABLE_STATES.include?(new_state)
+      errors.add(:state, "cannot be manually set to '#{new_state}'")
+      return false
+    end
+
+    if new_state == state
+      errors.add(:state, "is already '#{new_state}'")
+      return false
+    end
+
+    if new_state == "review_pending" && meta_review_issue_id.blank?
+      errors.add(:state, "cannot be set to 'review_pending' without a pre-review issue. Use 'Start pre review' instead.")
+      return false
+    end
+
+    if new_state == "under_review" && review_issue_id.blank?
+      errors.add(:state, "cannot be set to 'under_review' without a review issue.")
+      return false
+    end
+
+    update(state: new_state)
   end
 
   def scholar_title
@@ -235,17 +288,25 @@ class Paper < ApplicationRecord
     return nil unless published?
     metadata['paper']['authors'].collect do |a|
       given_parts = [a['given_name'], a['middle_name']].compact.join(' ')
-      if given_parts.present?
-        "#{a['last_name']}, #{given_parts}"
-      else
-        a['last_name']
-      end
+      name = given_parts.present? ? "#{a['last_name']}, #{given_parts}" : a['last_name']
+      BibtexEncoder.encode_name(name)
     end.join(' and ')
   end
 
+  def bibtex_title
+    return nil unless published?
+    # Some stored titles contain HTML entities (e.g. "Fast &amp; flexible"), so
+    # decode them first or they'd come out as "\&amp;".
+    BibtexEncoder.encode_title(CGI.unescapeHTML(scholar_title.to_s))
+  end
+
+  # Citation keys must be plain ASCII with no spaces, so transliterate the
+  # first author's last name (falling back to the DOI suffix if nothing is left).
   def bibtex_key
     return nil unless published?
-    "#{metadata['paper']['authors'].first['last_name']}#{year}"
+    base = BibtexEncoder.key_fragment(metadata['paper']['authors'].first['last_name'])
+    base = BibtexEncoder.key_fragment(doi.to_s.split('/').last) if base.blank?
+    "#{base}#{year}"
   end
 
   def language_tags
@@ -354,8 +415,8 @@ class Paper < ApplicationRecord
   end
 
   # Return the seo_url plus '.pdf'. This is for Google Scholar so that we can
-  # point to PDFs on the same domain on the JOSS site (although they are then
-  # 301 redirected to a pdf_url later).
+  # point to PDFs on the same domain as the paper landing page (the PDF bytes
+  # are proxied from pdf_url by PapersController#show, not redirected).
   def seo_pdf_url
     "#{seo_url}.pdf"
   end
@@ -406,6 +467,27 @@ class Paper < ApplicationRecord
   def set_reviewers(reviewers)
     reviewers = reviewers.split(',').each(&:strip!).each {|r| r.prepend('@') unless r.start_with?('@') }
     self.update_attribute(:reviewers, reviewers)
+  end
+
+  # The GitHub issue whose header is the source of truth for reviewers: the
+  # review issue once it exists, otherwise the pre-review issue.
+  def reviewers_source_issue_id
+    review_issue_id.presence || meta_review_issue_id
+  end
+
+  # Bring the reviewers column in line with the reviewers-list header of the
+  # given issue body. editorialbot edits the issue body whenever a reviewer is
+  # added or removed but does not notify JOSS, so we read it back from the
+  # issue instead. Returns true if the column changed.
+  def sync_reviewers_from_issue_body(body)
+    parsed = IssueHeader.reviewers(body)
+    return false if parsed.nil?
+
+    current = reviewers.to_a.map(&:downcase).sort
+    return false if current == parsed.map(&:downcase).sort
+
+    update_column(:reviewers, parsed)
+    true
   end
 
   # Updated the paper with the editor_id
@@ -537,8 +619,15 @@ class Paper < ApplicationRecord
 
 private
 
+  def check_blocklist
+    if BlocklistEntry.blocks_submission?(user: submitting_author, repository_url: repository_url)
+      @blocked_submission = true
+      errors.add(:base, BLOCKED_SUBMISSION_MESSAGE)
+    end
+  end
+
   def check_repository_address
-    return false if errors[:repository_url].any?
+    return false if errors[:repository_url].any? || @blocked_submission
     stdout_str, stderr_str, status = Open3.capture3("git", "ls-remote", "--", repository_url)
 
     if !status.success?

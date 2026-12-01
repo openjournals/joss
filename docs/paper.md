@@ -36,6 +36,21 @@ Your paper will be reviewed by two or more reviewers in a public GitHub issue. T
 
 ## Article metadata
 
+### Title
+
+Use software names as plain text in the YAML `title` field. Do not surround them
+with backticks to apply inline-code formatting. For example, use
+`title: 'MyPackage: Tools for scientific analysis'` instead of
+``title: '`MyPackage`: Tools for scientific analysis'``. The title is reused in
+citation metadata, which should be plain text. Inline-code formatting
+can still be used in the paper body.
+
+Simple inline math is supported in titles, e.g. `title: 'Fitting H$_3^+$ spectra'`
+or `title: 'A library for $\mathcal{X}$-armed bandits'`. On the journal website,
+superscripts, subscripts, Greek letters, `\mathcal`, `\mathrm` and single italic
+variables are displayed as formatted text; anything more complex is shown as
+written, so keep math in titles to a minimum.
+
 (author-names)=
 ### Names
 
@@ -391,6 +406,18 @@ docker run --rm \
     --user $(id -u):$(id -g) \
     --env JOURNAL=joss \
     openjournals/inara
+```
+
+### Podman
+
+If you use [Podman](https://podman.io) instead of Docker, you can compile a draft of your paper locally with the same container image. Podman does not require root privileges and is available on many Linux distributions:
+
+```text
+podman run --rm \
+    --volume $PWD/paper:/data \
+    --userns=keep-id \
+    --env JOURNAL=joss \
+    docker.io/openjournals/inara
 ```
 
 ### Locally

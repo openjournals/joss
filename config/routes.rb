@@ -4,6 +4,8 @@ Rails.application.routes.draw do
   resources :invitations, only: [:index] do
     put 'expire', on: :member
   end
+  resources :blocklist_entries, only: [:index, :create, :destroy], path: 'blocklist'
+  post '/blocklist/papers/:paper_sha', to: 'blocklist_entries#block_paper', as: :block_paper
   resources :papers, except: [:edit, :update, :destroy] do
     resources :votes, only: [:create]
     resources :notes, only: [:create, :destroy]
@@ -11,9 +13,8 @@ Rails.application.routes.draw do
     member do
       post 'start_review'
       post 'start_meta_review'
-      post 'reject'
-      post 'withdraw'
       post 'change_track'
+      post 'change_state'
       post 'update_metadata'
       get 'lookup_track'
       get 'admin'
@@ -56,6 +57,7 @@ Rails.application.routes.draw do
   get '/toc/issue/:issue', to: "toc#issue", as: :toc_issue
 
   get '/aeic/', to: "aeic_dashboard#index", as: "aeic_dashboard"
+  get '/aeic/editor_emails', to: "aeic_dashboard#editor_emails", as: "aeic_editor_emails"
   get '/editors/lookup/:login', to: "editors#lookup"
   get '/papers/lookup/:id', to: "papers#lookup"
   get '/papers/in/:language', to: "papers#filter", as: 'papers_by_language'
@@ -82,6 +84,7 @@ Rails.application.routes.draw do
   get '/dashboard/incoming', to: "home#incoming", as: "dashboard_incoming"
   get '/dashboard/in_progress', to: "home#in_progress", as: "dashboard_in_progress"
   get '/dashboard/query_scoped', to: "home#query_scoped", as: "dashboard_query_scoped"
+  get '/dashboard/activity', to: "home#activity", as: "dashboard_activity"
   get '/dashboard', to: "home#dashboard"
 
   get '/dashboard/*editor', to: "home#reviews"

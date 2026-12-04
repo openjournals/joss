@@ -286,6 +286,9 @@ Images that are larger than the text area are scaled to fit the page. You can gi
 
 Bibliographic data should be collected in a file `paper.bib`; it should be formatted in the BibLaTeX format, although plain BibTeX is acceptable as well. All major citation managers offer to export these formats.
 
+If a DOI for a reference exists, it should be part of the entry in the .bib file.
+[ShortDOIs](https://shortdoi.org) are not permitted and should be expanded to the full DOI, typically of the form 10.xxx/yyyyy
+
 Cite a bibliography entry by referencing its identifier: `[@upper1974]`
 will create the reference "(Upper 1974)". Omit the brackets when
 referring to the author as part of a sentence: "For a case study on

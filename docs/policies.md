@@ -33,7 +33,7 @@ The use of generative AI is permitted for most aspects of a JOSS submission (e.g
 
 3. **Human verification confirmation:** Authors must affirm that human team members thoroughly reviewed, modified, and validated all AI-generated content while making primary architectural and design decisions.
 
-**Prohibited AI interactions:** Conversational use of AI between authors and editors/reviewers is restricted, except for translation support.
+**Prohibited AI interactions:** Conversational use of AI between authors, reviewers, and editors is not permitted, except for translation support.
 
 **Author accountability:** Submitting authors bear complete responsibility for accuracy, originality, licensing compliance, and ethical/legal standards of submitted materials. Incomplete or inaccurate AI disclosures constitute ethical violations with consequences ranging from desk rejection to institutional notification.
 

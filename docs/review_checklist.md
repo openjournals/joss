@@ -21,7 +21,7 @@ Note this section of our documentation only describes the JOSS review checklist.
 - **Repository:** Is the source code for this software available at the <a target="_blank" href="https://github.com/DistrictDataLabs/yellowbrick">repository url</a>?
 - **License:** Does the repository contain a plain-text LICENSE file with the contents of an [OSI approved](https://opensource.org/licenses/alphabetical) software license?
 - **Contribution and authorship:** Has the submitting author made major contributions to the software? Does the full list of paper authors seem appropriate and complete?
-- **Scope and significance:** Does this submission demonstrate clear research impact or scholarly significance as described in the [JOSS guidelines](https://joss.readthedocs.io/en/latest/submitting.html)?
+- **Scope and significance:** Does this submission demonstrate clear research impact as described in the [JOSS guidelines](https://joss.readthedocs.io/en/latest/submitting.html)?
 
 ## Development history and open-source practice
 

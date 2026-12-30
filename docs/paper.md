@@ -284,7 +284,13 @@ Images that are larger than the text area are scaled to fit the page. You can gi
 
 ### Citations
 
-Bibliographic data should be collected in a file `paper.bib`; it should be formatted in the BibLaTeX format, although plain BibTeX is acceptable as well. All major citation managers offer to export these formats.
+Bibliographic data should be collected in a file `paper.bib`. It should be formatted in the BibLaTeX format, although plain BibTeX is acceptable as well. All major citation managers offer to export these formats.
+
+Article titles in the bibliography should be formatted in sentence case.
+This is usually accomplished by removing any protections like quotation marks or curly brackets.
+Some terms (e.g. "Python", "Bayesian") might require protection with curly braces.
+
+Journal names should be written out in full.
 
 If a DOI for a reference exists, it should be part of the entry in the .bib file.
 [ShortDOIs](https://shortdoi.org) are not permitted and should be expanded to the full DOI, typically of the form 10.xxx/yyyyy
@@ -299,8 +305,8 @@ of author names in citations.
 
 The full citation will display as
 
-> Upper, D. 1974. "The Unsuccessful Self-Treatment of a Case of \"Writer's
-> Block\"." *Journal of Applied Behavior Analysis* 7 (3): 497.
+> Upper, D. 1974. "The unsuccessful self-treatment of a case of \"writer's
+> block\"." *Journal of Applied Behavior Analysis* 7 (3): 497.
 > <https://doi.org/10.1901/jaba.1974.7-497a>.
 
 ### Mathematical formulæ

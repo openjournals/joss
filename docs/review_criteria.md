@@ -30,7 +30,7 @@ There should be an [OSI approved](https://opensource.org/licenses/alphabetical) 
 
 ### Scope and significance
 
-Reviewers should verify that the software demonstrates clear research impact or scholarly significance. The submission should show evidence of meaningful contribution to the research community rather than being a one-off tool for a single analysis.
+Reviewers should verify that the software demonstrates clear research impact. The submission should show evidence of meaningful contribution to the research community rather than being a one-off tool for a single analysis.
 
 Signals of research impact or scholarly significance may include:
 

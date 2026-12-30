@@ -30,7 +30,7 @@ There should be an [OSI approved](https://opensource.org/licenses/alphabetical) 
 
 ### Scope and significance
 
-Reviewers should verify that the software demonstrates clear research impact or credible scholarly significance. The submission should show evidence of meaningful contribution to the research community rather than being a one-off tool for a single analysis.
+Reviewers should verify that the software demonstrates clear research impact or scholarly significance. The submission should show evidence of meaningful contribution to the research community rather than being a one-off tool for a single analysis.
 
 Signals of research impact or scholarly significance may include:
 
@@ -212,17 +212,11 @@ The content should be compelling and demonstrate meaningful design thinking, not
 
 #### Research impact statement (required)
 
-The paper must provide evidence of either:
+The paper must provide evidence of realized impact:
 
-**Realized impact:**
 - Publications using the software
 - Evidence of external use and adoption
 - Integration with other research tools or workflows
-
-**OR credible near-term significance:**
-- Benchmark results demonstrating improvements
-- Reproducible research materials showing capabilities
-- Community-readiness signals (e.g., requests from other groups, presentations at relevant venues)
 
 The evidence should be compelling and specific, not aspirational.
 

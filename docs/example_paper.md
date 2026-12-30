@@ -11,7 +11,7 @@ tags:
   - astronomy
   - dynamics
   - galactic dynamics
-  - milky way
+  - Milky Way
 authors:
   - name: Adrian M. Price-Whelan
     orcid: 0000-0000-0000-0000

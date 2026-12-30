@@ -21,7 +21,7 @@ Note this section of our documentation only describes the JOSS review checklist.
 - **Repository:** Is the source code for this software available at the <a target="_blank" href="https://github.com/DistrictDataLabs/yellowbrick">repository url</a>?
 - **License:** Does the repository contain a plain-text LICENSE file with the contents of an [OSI approved](https://opensource.org/licenses/alphabetical) software license?
 - **Contribution and authorship:** Has the submitting author made major contributions to the software? Does the full list of paper authors seem appropriate and complete?
-- **Scope and significance:** Does this submission demonstrate clear research impact or credible scholarly significance as described in the [JOSS guidelines](https://joss.readthedocs.io/en/latest/submitting.html)?
+- **Scope and significance:** Does this submission demonstrate clear research impact as described in the [JOSS guidelines](https://joss.readthedocs.io/en/latest/submitting.html)?
 
 ## Development history and open-source practice
 
@@ -51,7 +51,7 @@ Note this section of our documentation only describes the JOSS review checklist.
 - **Statement of need (required section):** Does the paper have a section titled 'Statement of need' that clearly states what problems the software is designed to solve, who the target audience is, and its relation to other work?
 - **State of the field (required section):** Does the paper include a "state of the field" section that describes how this software compares to other commonly-used packages? If related tools exist, do they provide a clear "build vs. contribute" justification explaining their unique scholarly contribution and why alternatives are insufficient?
 - **Software design (required section):** Does the paper include a "software design" section that explains the trade-offs weighed, the design/architecture chosen, and why it matters? Is the content compelling and does it demonstrate meaningful design thinking?
-- **Research impact statement (required section):** Does the paper include a "research impact statement" section providing evidence of realized impact (publications, external use, integrations) or credible near-term significance (benchmarks, reproducible materials, community-readiness signals)? Is the evidence presented compelling?
+- **Research impact statement (required section):** Does the paper include a "research impact statement" section providing evidence of realized impact (publications, external use, integrations)? Is the evidence presented compelling?
 - **AI usage disclosure (required section):** Does the paper include an "AI usage disclosure" section that transparently discloses any use of generative AI in the software creation, documentation, or paper authoring?
 - **Quality of writing:** Is the paper well written (i.e., it does not require editing for structure, language, or writing quality)?
 - **References:** Is the list of references complete, and is everything cited appropriately that should be cited (e.g., papers, datasets, software)? Do references in the text use the proper [citation syntax]( https://rmarkdown.rstudio.com/authoring_bibliographies_and_citations.html#citation_syntax)?

@@ -441,11 +441,13 @@ If you use [Podman](https://podman.io) instead of Docker, you can compile a draf
 
 ```text
 podman run --rm \
-    --volume $PWD/paper:/data \
+    --volume $PWD/paper:/data:Z \
     --userns=keep-id \
     --env JOURNAL=joss \
     docker.io/openjournals/inara
 ```
+
+The `:Z` option relabels the mounted directory so that systems with SELinux (such as Fedora) allow the container to access it. It is harmless on systems without SELinux.
 
 ### Locally
 
